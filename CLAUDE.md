@@ -170,13 +170,13 @@ from app.utils import format_currency
 
 - **Multi-stage builds**: Separate build and runtime stages
 - **Layer caching**: Order commands from least to most frequently changed
-- **Minimal images**: Use `python:3.11-slim` (not `python:3.11`)
+- **Minimal images**: Use `python:3.12-slim` (not `python:3.12`)
 - **Security**: Don't run as root, use non-root user
 - **Dependencies first**: Copy requirements.txt before code
 
 ```dockerfile
 # Good layer ordering
-FROM python:3.11-slim
+FROM python:3.12-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
